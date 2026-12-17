@@ -9,6 +9,12 @@
 </header>
 
 <main class="page-content" style="max-width:720px;">
+  @if (profileStore.error()) {
+    <div class="card" style="margin-bottom:16px;border-color:var(--danger);background:var(--danger-soft);color:var(--danger);font-size:13px;">
+      {{ profileStore.error() }}
+    </div>
+  }
+
   <div class="card" style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
     <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#22d3ee);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">
       {{ (user?.name || 'P')[0] }}
@@ -41,7 +47,7 @@
       <label>Skills</label>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
         @for (skill of skills; track skill) {
-          <span class="chip">{{ skill }}</span>
+          <span class="chip" (click)="removeSkill(skill)" [title]="'Remove ' + skill">{{ skill }} ✕</span>
         }
         <input
           type="text"
@@ -60,7 +66,7 @@
   <div class="card">
     <div class="grid-2">
       <div class="field"><label for="p-targets">Target roles</label><input id="p-targets" type="text" [(ngModel)]="targetRoles" name="targetRoles" /></div>
-      <div class="field"><label for="p-daily">Daily applications target</label><input id="p-daily" type="number" [(ngModel)]="dailyTarget" name="dailyTarget" /></div>
+      <div class="field"><label for="p-daily">Daily applications target</label><input id="p-daily" type="number" min="1" [(ngModel)]="dailyTarget" name="dailyTarget" /></div>
     </div>
   </div>
 
@@ -76,10 +82,23 @@
     </div>
   </div>
 
+  <div style="display:flex;align-items:center;gap:12px;margin:20px 0 28px;">
+    <button class="btn btn-primary" type="button" (click)="save()" [disabled]="profileStore.saving()">
+      @if (profileStore.saving()) {
+        Saving…
+      } @else {
+        <app-icon name="check" [size]="14" /> Save profile
+      }
+    </button>
+    @if (savedJustNow) {
+      <span class="muted" style="font-size:12.5px;color:var(--success);">Saved ✓</span>
+    }
+  </div>
+
   <h2 class="section-title">AI Memory</h2>
   <div class="card" style="opacity:.65;">
     <p class="muted" style="font-size:13px;margin:0;">
-      Coming with Echo — once a provider is connected (Phase 6), facts Echo learns about you will appear here for review, editing and deletion.
+      Coming with Echo — once a provider is connected, facts Echo learns about you will appear here for review, editing and deletion.
     </p>
   </div>
 

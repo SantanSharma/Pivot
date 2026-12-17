@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
 import { vi } from 'vitest';
 import { App } from './app';
 import { SsoAuthService } from './core/auth';
@@ -10,6 +11,8 @@ class FakeSsoAuthService {
   readonly isAuthenticated = this.authed.asReadonly();
   initializeAuth = vi.fn();
   setupVisibilityListener = vi.fn();
+  getCurrentUser = vi.fn(() => null);
+  getToken = vi.fn(() => null);
   setAuthenticated(value: boolean) {
     this.authed.set(value);
   }
@@ -22,7 +25,7 @@ describe('App', () => {
     fakeAuth = new FakeSsoAuthService();
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([]), { provide: SsoAuthService, useValue: fakeAuth }],
+      providers: [provideRouter([]), provideHttpClient(), { provide: SsoAuthService, useValue: fakeAuth }],
     }).compileComponents();
   });
 

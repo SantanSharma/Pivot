@@ -5,6 +5,7 @@ import { Icon } from '../../shared/icon/icon';
 import { QuickAddDrawer } from '../../shared/quick-add-drawer/quick-add-drawer';
 import { ApplicationsStore } from '../../core/data/applications.store';
 import { TasksStore } from '../../core/data/tasks.store';
+import { ProfileStore } from '../../core/data/profile.store';
 import { EchoWidgetService } from '../../shared/echo-widget/echo-widget.service';
 
 @Component({
@@ -16,15 +17,18 @@ import { EchoWidgetService } from '../../shared/echo-widget/echo-widget.service'
 export class Dashboard {
   protected readonly applicationsStore = inject(ApplicationsStore);
   protected readonly tasksStore = inject(TasksStore);
+  protected readonly profileStore = inject(ProfileStore);
   private readonly echo = inject(EchoWidgetService);
 
-  /** Not yet user-configurable (that's a Phase 3 Settings/Dashboard task, APP-RPC-01+). */
-  readonly dailyTarget = 5;
+  /** Lives in the shared ProfileStore (core/data/profile.store.ts) now, not a fixed
+   * constant, so changing it on the Profile page updates here immediately — same
+   * signal, both pages. */
+  readonly dailyTarget = this.profileStore.dailyTarget;
 
   readonly recentApplications = this.applicationsStore.activeApplications;
 
   readonly progressPercent = computed(() =>
-    Math.min(100, Math.round((this.applicationsStore.appliedToday() / this.dailyTarget) * 100))
+    Math.min(100, Math.round((this.applicationsStore.appliedToday() / this.dailyTarget()) * 100))
   );
 
   askEchoToPrepare(company: string): void {

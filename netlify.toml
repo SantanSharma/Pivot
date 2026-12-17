@@ -4,6 +4,16 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Public Supabase project ref + anon/publishable key (safe to expose — see
+  # supabase/README.md). PIVOT_FUNCTION_SECRET is NOT set here on purpose: it must be
+  # added as a separate Netlify environment variable (Site configuration →
+  # Environment variables) so it never lives in source control.
+  SUPABASE_URL = "https://wnlmustytpabpximgqrp.supabase.co"
+  SUPABASE_ANON_KEY = "sb_publishable_vemo62Uwah15hMExQ2X1Kg_PhWtSG8v"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 [context.deploy-preview]
   command = "npm exec --yes --package=node@22.24.0 -- node node_modules/@angular/cli/bin/ng.js build"

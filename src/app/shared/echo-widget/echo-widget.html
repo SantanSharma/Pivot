@@ -18,39 +18,125 @@
       <span class="orb"><app-icon name="waves" [size]="15" /></span>
       Echo
     </div>
-    <button class="icon-btn" type="button" (click)="close()" aria-label="Close Echo">
-      <app-icon name="x" />
-    </button>
+    <div style="display:flex;align-items:center;gap:4px;">
+      <button class="icon-btn" type="button" (click)="toggleConnectView()" [attr.aria-pressed]="showConnectView()" aria-label="Connect an AI provider">
+        <app-icon name="sliders-horizontal" [size]="16" />
+      </button>
+      <button class="icon-btn" type="button" (click)="close()" aria-label="Close Echo">
+        <app-icon name="x" />
+      </button>
+    </div>
   </div>
 
-  <div class="echo-body">
-    @if (messages().length === 0) {
-      <div class="echo-empty">
-        <div class="big-orb"><app-icon name="waves" [size]="28" /></div>
-        <strong style="color:var(--text-primary);display:block;margin-bottom:6px;">Echo isn't connected yet</strong>
-        <p>
-          Once an AI provider is approved and connected (Phase 6), Echo can answer using
-          your real Pivot data. For now, export your selected context and paste it into
-          your own AI chat.
-        </p>
+  @if (showConnectView()) {
+    <div class="echo-body">
+      <p class="muted" style="font-size:12.5px;margin:0 0 14px;">
+        Paste your own Anthropic Claude or OpenAI API key (not your claude.ai/ChatGPT login — see
+        <code>projectDocs/06-AI-INTEGRATION.md</code>). It's verified with a real request, then stored
+        server-side; Echo never keeps the raw key in your browser.
+      </p>
+
+      @if (connectError()) {
+        <div class="card" style="margin-bottom:12px;border-color:var(--danger);background:var(--danger-soft);color:var(--danger);font-size:12.5px;padding:10px 12px;">
+          {{ connectError() }}
+        </div>
+      }
+
+      @for (status of providerStatus(); track status.provider) {
+        <div class="card" style="margin-bottom:10px;padding:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="font-size:13.5px;text-transform:capitalize;">{{ status.provider === 'claude' ? 'Anthropic Claude' : 'OpenAI' }}</strong>
+            <span class="status" [class.status-offer]="status.connected" [class.status-pending]="!status.connected">
+              {{ status.connected ? 'Connected' : 'Not connected' }}
+            </span>
+          </div>
+
+          @if (status.connected) {
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button
+                class="btn btn-ghost btn-sm"
+                type="button"
+                [disabled]="activeProvider() === status.provider"
+                (click)="selectProvider(status.provider)"
+              >
+                {{ activeProvider() === status.provider ? 'Active for chat' : 'Use for chat' }}
+              </button>
+              <button class="btn btn-ghost btn-sm" type="button" [disabled]="connecting() === status.provider" (click)="disconnect(status.provider)">
+                Disconnect
+              </button>
+            </div>
+          } @else {
+            <div style="display:flex;gap:6px;">
+              <input
+                type="password"
+                [placeholder]="status.provider === 'claude' ? 'sk-ant-…' : 'sk-…'"
+                style="flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-surface-muted);font-size:12.5px;"
+                [(ngModel)]="apiKeyDrafts[status.provider]"
+                [name]="status.provider + '-key'"
+                [disabled]="connecting() === status.provider"
+              />
+              <button class="btn btn-primary btn-sm" type="button" [disabled]="connecting() === status.provider" (click)="connect(status.provider)">
+                {{ connecting() === status.provider ? 'Verifying…' : 'Connect' }}
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="echo-body">
+      @if (messages().length === 0) {
+        <div class="echo-empty">
+          <div class="big-orb"><app-icon name="waves" [size]="28" /></div>
+          @if (hasConnectedProvider()) {
+            <strong style="color:var(--text-primary);display:block;margin-bottom:6px;">Ask Echo anything</strong>
+            <p>Chatting with {{ activeProvider() === 'claude' ? 'Claude' : 'OpenAI' }}. Replies use your connected account's API, not your real Pivot data yet.</p>
+          } @else {
+            <strong style="color:var(--text-primary);display:block;margin-bottom:6px;">Echo isn't connected yet</strong>
+            <p>
+              Tap the <app-icon name="sliders-horizontal" [size]="12" /> icon above to connect Claude or OpenAI
+              with your own API key. Until then, export your selected context and paste it into your own AI chat.
+            </p>
+          }
+          <button class="btn btn-ghost btn-sm" type="button" (click)="chooseContextAndExport()">
+            Choose context &amp; export
+          </button>
+        </div>
+      } @else {
+        @for (message of messages(); track $index) {
+          <div
+            class="echo-msg"
+            [class.echo-msg-user]="message.role === 'user'"
+            [class.echo-msg-assistant]="message.role === 'assistant'"
+            [style.borderLeft]="message.isError ? '3px solid var(--danger)' : null"
+          >
+            {{ message.text }}
+          </div>
+        }
+        @if (sending()) {
+          <div class="echo-msg echo-msg-assistant muted">Thinking…</div>
+        }
         <button class="btn btn-ghost btn-sm" type="button" (click)="chooseContextAndExport()">
           Choose context &amp; export
         </button>
-      </div>
-    } @else {
-      @for (message of messages(); track $index) {
-        <div class="echo-msg" [class.echo-msg-user]="message.role === 'user'" [class.echo-msg-assistant]="message.role === 'assistant'">
-          {{ message.text }}
-        </div>
       }
-      <button class="btn btn-ghost btn-sm" type="button" (click)="chooseContextAndExport()">
-        Choose context &amp; export
-      </button>
-    }
-  </div>
+    </div>
+  }
 
   <div class="echo-footer">
-    <input type="text" placeholder="Ask something… (connects in a later phase)" disabled />
+    <form style="display:flex;gap:8px;" (ngSubmit)="send()">
+      <input
+        type="text"
+        style="flex:1;"
+        [placeholder]="hasConnectedProvider() ? 'Ask Echo…' : 'Connect a provider to chat (gear icon above)'"
+        [(ngModel)]="draft"
+        name="draft"
+        [disabled]="!hasConnectedProvider() || sending()"
+      />
+      <button class="btn btn-primary btn-sm" type="submit" [disabled]="!hasConnectedProvider() || sending() || !draft.trim()" aria-label="Send message">
+        <app-icon name="send" [size]="14" />
+      </button>
+    </form>
   </div>
 </div>
 
