@@ -10,6 +10,13 @@ export const environment = {
   supabaseAnonKey: 'sb_publishable_vemo62Uwah15hMExQ2X1Kg_PhWtSG8v',
   // Base path for the Netlify Functions that proxy Echo/Lili's AI connections
   // (netlify/functions/ai.mts) so provider API keys never reach the browser.
-  aiFunctionsUrl: '/.netlify/functions/ai',
+  //
+  // `ng serve` alone has no handler for this path. `netlify dev`'s combined proxy was
+  // tried and rejected here because it broke Angular's Vite-based dev server's ES
+  // module responses — so local dev instead runs two independent servers: `ng serve`
+  // on 4207 (as usual) and `netlify functions:serve` on 9999 for just this function
+  // (see netlify/functions/README.md "Local testing"). Absolute URL, cross-origin,
+  // with CORS enabled on the function for exactly this case.
+  aiFunctionsUrl: 'http://localhost:9999/.netlify/functions/ai',
 };
 

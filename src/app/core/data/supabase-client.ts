@@ -10,13 +10,15 @@ import { SsoAuthService } from '../auth';
  * reads/writes go through `SECURITY DEFINER` RPCs declared in supabase/migrations, so
  * holding the anon/publishable key here is safe (it is meant to be public).
  *
- * The SSO JWT is attached as the bearer token on every PostgREST request so that, once
- * the Supabase project is configured to verify Sanrachna SSO's JWTs (see
- * supabase/README.md "JWT bridge"), `auth.jwt()` is populated inside policies/RPCs too.
- * Until that one-time project configuration is done, Supabase simply treats requests
- * as `anon` and the RPCs fall back to trusting the `p_user_id` parameter the caller
- * supplies — see projectDocs/11-DECISIONS.md for why that's an accepted interim model
- * for a single-owner personal workspace.
+ * Deliberately NOT attaching the Sanrachna SSO JWT as the PostgREST bearer token:
+ * Supabase's gateway validates *any* non-empty bearer token against its own configured
+ * JWT secret and rejects ones it can't verify with a blanket 401 — before the request
+ * even reaches our RPCs — and the SSO JWT isn't signed with Supabase's secret (the
+ * JWT-bridge decision, FOUND-05, is still open; see projectDocs/11-DECISIONS.md and
+ * supabase/README.md). So every request uses the anon/publishable key as-is, and the
+ * RPCs trust the `p_user_id` parameter the caller supplies — an accepted interim model
+ * for Pivot's current single-owner scope. Revisit this (and consider re-adding
+ * `accessToken`) only once the JWT bridge is actually configured in Supabase.
  */
 @Injectable({ providedIn: 'root' })
 export class SupabaseService {
@@ -24,7 +26,6 @@ export class SupabaseService {
 
   readonly client: SupabaseClient = createClient(environment.supabaseUrl, environment.supabaseAnonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
-    accessToken: async () => this.ssoAuth.getToken(),
   });
 
   /** Stable per-user key for `user_id` columns — the SSO JWT `sub` claim (README §7.1's

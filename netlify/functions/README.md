@@ -23,6 +23,21 @@ Without `PIVOT_FUNCTION_SECRET` set, connect/disconnect/chat all fail with a cle
 
 ### Local testing
 
-`netlify dev` (Netlify CLI) picks up `netlify.toml` and serves this function at
-`http://localhost:8888/.netlify/functions/ai`; set `PIVOT_FUNCTION_SECRET` in a local
-`.env` (gitignored) or via `netlify env:set` before testing the connect/chat actions.
+Plain `ng serve` / `npm start` has **no handler for `/.netlify/functions/*`** — that's
+why Echo's Connect button fails locally with "Something went wrong talking to Echo"
+even after the Supabase migrations are run. `netlify dev`'s combined proxy was tried
+and dropped here: it broke Angular's Vite-based dev server's ES module responses. Run
+two independent servers instead:
+
+1. Terminal 1: `npm start` (or `ng serve --port 4207`) — the Angular app, as always.
+2. Terminal 2: `npm run dev` (runs `netlify functions:serve`, serving just this
+   function at `http://localhost:9999/.netlify/functions/ai`; CORS is enabled on the
+   function for exactly this cross-origin local setup).
+3. Set `PIVOT_FUNCTION_SECRET` locally so it matches the Supabase setting
+   (supabase/README.md step 2): create a `.env` file at the repo root (already
+   gitignored) with:
+   ```
+   PIVOT_FUNCTION_SECRET=<the same random value you set in Supabase>
+   ```
+4. Open `http://localhost:4207` as usual — `environment.development.ts`'s
+   `aiFunctionsUrl` already points at `http://localhost:9999/.netlify/functions/ai`.

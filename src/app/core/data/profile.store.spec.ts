@@ -64,6 +64,34 @@ describe('ProfileStore', () => {
     expect(store.profile()?.user_id).toBe('123');
   });
 
+  it('falls back to defaults when Supabase returns an all-null composite row (real RPC "no row" shape)', async () => {
+    // A `language sql` function declared to return a single `public.profiles` row (not
+    // SETOF) returns one row with every field null when no row matches — not a bare
+    // `null` — which is what the real deployed RPC actually sends back for a
+    // brand-new user. A naive `data ?? {...}` fallback would miss this.
+    supabase.client.rpc.mockResolvedValue({
+      data: {
+        user_id: null,
+        preferred_name: null,
+        timezone: null,
+        current_role_title: null,
+        skills: null,
+        target_roles: null,
+        daily_target: null,
+        coaching_style: null,
+        created_at: null,
+        updated_at: null,
+      },
+      error: null,
+    });
+
+    await store.load();
+
+    expect(store.dailyTarget()).toBe(5);
+    expect(store.profile()?.user_id).toBe('123');
+    expect(store.profile()?.skills).toEqual([]);
+  });
+
   it('surfaces a clear error and keeps dailyTarget at the previous value when loading fails', async () => {
     supabase.client.rpc.mockResolvedValue({ data: null, error: { message: 'relation "profiles" does not exist' } });
 

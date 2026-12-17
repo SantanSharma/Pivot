@@ -60,10 +60,17 @@ export class ProfileStore {
   /** Defaults to 5 (the previous hard-coded Dashboard constant) until the real row loads. */
   readonly dailyTarget = computed(() => this.profileSignal()?.daily_target ?? DEFAULTS.dailyTarget);
 
+  // Plain field, not a signal: the effect below must only ever auto-trigger one load
+  // attempt per session. Guarding on `!this.profileSignal()` alone would retry forever
+  // on every failure, because loadingSignal flips true/false each attempt and re-runs
+  // the effect while profileSignal is still null.
+  private hasAttemptedLoad = false;
+
   constructor() {
     effect(() => {
       const user = this.ssoAuth.user();
-      if (user && !this.profileSignal() && !this.loadingSignal()) {
+      if (user && !this.hasAttemptedLoad) {
+        this.hasAttemptedLoad = true;
         void this.load();
       }
     });
@@ -79,19 +86,25 @@ export class ProfileStore {
       const { data, error } = await this.supabase.client.rpc('get_profile', { p_user_id: userId });
       if (error) throw error;
 
+      // A `language sql` RPC declared to return a single composite row (not SETOF)
+      // yields one row with every field null — not a bare JS `null` — when no row
+      // matches, per Postgres/PostgREST's handling of "no rows" for scalar/composite
+      // returns. `data ?? {...}` alone would miss this and store an all-null profile.
       this.profileSignal.set(
-        data ?? {
-          user_id: userId,
-          preferred_name: DEFAULTS.preferredName,
-          timezone: DEFAULTS.timezone,
-          current_role_title: DEFAULTS.currentRole,
-          skills: DEFAULTS.skills,
-          target_roles: DEFAULTS.targetRoles,
-          daily_target: DEFAULTS.dailyTarget,
-          coaching_style: DEFAULTS.coachingStyle,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        }
+        data?.user_id != null
+          ? data
+          : {
+              user_id: userId,
+              preferred_name: DEFAULTS.preferredName,
+              timezone: DEFAULTS.timezone,
+              current_role_title: DEFAULTS.currentRole,
+              skills: DEFAULTS.skills,
+              target_roles: DEFAULTS.targetRoles,
+              daily_target: DEFAULTS.dailyTarget,
+              coaching_style: DEFAULTS.coachingStyle,
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
+            }
       );
     } catch (err) {
       this.errorSignal.set(describeError(err, 'load your profile'));

@@ -1,4 +1,4 @@
-import type { Config, Context } from '@netlify/functions';
+import type { Context } from '@netlify/functions';
 
 /**
  * Proxies Echo/Lili's "Connect your own Claude/OpenAI API key" flow and every chat
@@ -37,7 +37,13 @@ interface RequestBody {
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      // Needed for local dev only (browser on ng serve's port calling this function's
+      // own port, e.g. 4207 -> 9999 via `netlify functions:serve`) — same-origin once
+      // deployed to Netlify, where this header is simply unused/harmless.
+      'access-control-allow-origin': '*',
+    },
   });
 }
 
@@ -139,6 +145,19 @@ async function callProviderChat(provider: Provider, apiKey: string, messages: Ch
 }
 
 export default async (req: Request, _context: Context): Promise<Response> => {
+  if (req.method === 'OPTIONS') {
+    // CORS preflight — only ever sent by a browser calling this function cross-origin,
+    // i.e. local dev (see the `json()` comment above). Same-origin requests (deployed,
+    // or Netlify Dev's framework proxy) never trigger this.
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'access-control-allow-origin': '*',
+        'access-control-allow-methods': 'POST, OPTIONS',
+        'access-control-allow-headers': 'content-type',
+      },
+    });
+  }
   if (req.method !== 'POST') {
     return json({ ok: false, error: 'Method not allowed' }, 405);
   }
@@ -210,4 +229,7 @@ export default async (req: Request, _context: Context): Promise<Response> => {
   }
 };
 
-export const config: Config = { path: '/.netlify/functions/ai' };
+// No explicit `config.path` here on purpose: Netlify Functions already maps this file
+// to /.netlify/functions/ai by naming convention, and redeclaring the same path as a
+// custom route confused local `netlify dev` routing (404 "Function ai cannot be
+// invoked on /.netlify/functions/ai").
