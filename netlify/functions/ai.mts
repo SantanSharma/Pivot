@@ -5,15 +5,23 @@ import type { Context } from '@netlify/functions';
  * message so a provider API key is only ever read/used server-side — see
  * supabase/README.md and projectDocs/06-AI-INTEGRATION.md.
  *
- * Required environment variables (Netlify site → Environment variables):
- *   SUPABASE_URL, SUPABASE_ANON_KEY — same public values as src/environments (safe to
- *     expose; already set as build.environment defaults in netlify.toml).
- *   PIVOT_FUNCTION_SECRET — must match `app.pivot_function_secret` set in Supabase via
- *     `alter database postgres set app.pivot_function_secret = '...'` (supabase/README.md).
+ * Environment variables (Netlify site → Site configuration → Environment variables —
+ * NOT netlify.toml's [build.environment], which Netlify never exposes to Functions at
+ * runtime, only to the build step):
+ *   SUPABASE_URL, SUPABASE_ANON_KEY — optional overrides; default to the same public
+ *     values already shipped in src/environments (safe to expose — anon/publishable
+ *     key, not a secret). Only set these if you point Pivot at a different Supabase
+ *     project without a full redeploy.
+ *   PIVOT_FUNCTION_SECRET — required, no default. Must match `app.pivot_function_secret`
+ *     set in Supabase via `alter database postgres set app.pivot_function_secret = '...'`
+ *     (supabase/README.md).
  */
 
-const SUPABASE_URL = process.env.SUPABASE_URL ?? '';
-const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY ?? '';
+const DEFAULT_SUPABASE_URL = 'https://wnlmustytpabpximgqrp.supabase.co';
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_vemo62Uwah15hMExQ2X1Kg_PhWtSG8v';
+
+const SUPABASE_URL = process.env.SUPABASE_URL || DEFAULT_SUPABASE_URL;
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || DEFAULT_SUPABASE_ANON_KEY;
 const FUNCTION_SECRET = process.env.PIVOT_FUNCTION_SECRET ?? '';
 
 const ECHO_SYSTEM_PROMPT =

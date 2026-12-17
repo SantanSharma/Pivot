@@ -10,16 +10,22 @@ Request: `POST /.netlify/functions/ai`
 { "action": "connect" | "disconnect" | "chat", "provider": "claude" | "openai", "userId": "123", "apiKey": "...", "messages": [{ "role": "user", "text": "..." }] }
 ```
 
-### Required environment variables
+### Environment variables
+
+**Important:** Netlify never exposes `netlify.toml`'s `[build.environment]` to
+Functions at runtime (only to the build step —
+[docs.netlify.com/build/functions/environment-variables](https://docs.netlify.com/build/functions/environment-variables/)).
+So the one variable this function actually *requires* has no other option but the
+Netlify UI:
 
 | Variable | Where it's set | Notes |
 |---|---|---|
-| `SUPABASE_URL` | `netlify.toml` `[build.environment]` | Public project URL, safe to commit |
-| `SUPABASE_ANON_KEY` | `netlify.toml` `[build.environment]` | Public anon/publishable key, safe to commit |
-| `PIVOT_FUNCTION_SECRET` | Netlify dashboard → Site configuration → Environment variables (**not** in `netlify.toml`) | Must exactly match the `app.pivot_function_secret` Postgres setting — see `supabase/README.md` |
+| `PIVOT_FUNCTION_SECRET` | **Required.** Netlify dashboard → Site configuration → Environment variables, then redeploy | Must exactly match the `app.pivot_function_secret` Postgres setting — see `supabase/README.md`. No default; without it every connect/disconnect/chat call fails with a clear "Server is missing PIVOT_FUNCTION_SECRET" error. |
+| `SUPABASE_URL` | Optional override, same place | Defaults in code to the same public project URL already shipped in `src/environments` — only set this if you point Pivot at a different Supabase project. |
+| `SUPABASE_ANON_KEY` | Optional override, same place | Same as above — defaults to the public anon/publishable key already in `src/environments`. |
 
-Without `PIVOT_FUNCTION_SECRET` set, connect/disconnect/chat all fail with a clear
-"Server is missing PIVOT_FUNCTION_SECRET" error instead of silently doing nothing.
+After adding/changing `PIVOT_FUNCTION_SECRET` in the Netlify UI, **trigger a new
+deploy** — environment variable changes don't apply to already-built functions.
 
 ### Local testing
 

@@ -4,12 +4,11 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # Public Supabase project ref + anon/publishable key (safe to expose — see
-  # supabase/README.md). PIVOT_FUNCTION_SECRET is NOT set here on purpose: it must be
-  # added as a separate Netlify environment variable (Site configuration →
-  # Environment variables) so it never lives in source control.
-  SUPABASE_URL = "https://wnlmustytpabpximgqrp.supabase.co"
-  SUPABASE_ANON_KEY = "sb_publishable_vemo62Uwah15hMExQ2X1Kg_PhWtSG8v"
+  # Netlify never exposes netlify.toml's [build.environment] to Functions at runtime —
+  # only to the build step (docs.netlify.com/build/functions/environment-variables).
+  # SUPABASE_URL, SUPABASE_ANON_KEY and PIVOT_FUNCTION_SECRET must all be added as real
+  # Netlify site environment variables instead (Site configuration → Environment
+  # variables), then the site redeployed — see netlify/functions/README.md.
 
 [functions]
   directory = "netlify/functions"
