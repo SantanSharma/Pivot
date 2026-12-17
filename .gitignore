@@ -42,3 +42,8 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Local secrets (PIVOT_FUNCTION_SECRET, etc.) — see netlify/functions/README.md
+.env
+.env.local
+.netlify/

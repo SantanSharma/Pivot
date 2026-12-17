@@ -1,7 +1,7 @@
 <header class="topbar">
   <div>
     <h1>Dashboard</h1>
-    <div class="sub">Daily target {{ dailyTarget }}</div>
+    <div class="sub">Daily target {{ dailyTarget() }}</div>
   </div>
   <button class="btn btn-primary" type="button" (click)="quickAdd.open()">
     <app-icon name="plus" /> Application
@@ -12,11 +12,11 @@
   <div class="grid-2" style="margin-bottom:16px;">
     <div class="card hoverable entrance">
       <h3>Applications today</h3>
-      <div class="big">{{ applicationsStore.appliedToday() }} / {{ dailyTarget }}</div>
+      <div class="big">{{ applicationsStore.appliedToday() }} / {{ dailyTarget() }}</div>
       <div class="progress-track"><div class="progress-fill" [style.width.%]="progressPercent()"></div></div>
       <div class="muted" style="margin-top:8px;font-size:12.5px;">
-        @if (applicationsStore.appliedToday() < dailyTarget) {
-          {{ dailyTarget - applicationsStore.appliedToday() }} remaining —
+        @if (applicationsStore.appliedToday() < dailyTarget()) {
+          {{ dailyTarget() - applicationsStore.appliedToday() }} remaining —
         } @else {
           Target reached —
         }

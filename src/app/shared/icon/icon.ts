@@ -22,7 +22,10 @@ export type IconName =
   | 'target'
   | 'log-out'
   | 'clock'
-  | 'trending-up';
+  | 'trending-up'
+  | 'check'
+  | 'send'
+  | 'bot';
 
 /**
  * Renders one inline SVG icon from a small local registry of Lucide (ISC-licensed,

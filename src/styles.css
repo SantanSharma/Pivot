@@ -117,12 +117,14 @@ button { font: inherit; }
 .topbar {
   display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; gap: 16px;
   position: sticky; top: 0; background: color-mix(in srgb, var(--bg-canvas) 85%, transparent);
-  backdrop-filter: blur(8px); z-index: 10;
+  backdrop-filter: blur(8px); z-index: 10; border-bottom: 1px solid var(--border);
 }
 .topbar h1 { font-size: 20px; margin: 0; }
 .topbar .sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
 
-.page-content { padding: 0 28px 100px; flex: 1; animation: page-in var(--motion-base) var(--ease-out); }
+/* Gap between the sticky page header and the content grid below it (every page) — do
+   not let .page-content butt directly against .topbar. */
+.page-content { padding: 24px 28px 100px; flex: 1; animation: page-in var(--motion-base) var(--ease-out); }
 @keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
 .btn {
@@ -231,6 +233,10 @@ button { font: inherit; }
 }
 .bottom-nav a.active-link { color: var(--accent); }
 
+/* Bottom-right (original position). Netlify's "Powered by Netlify" badge
+   (docs.netlify.com/manage/projects/powered-by-netlify-badge) used to overlap this
+   button on the deployed site, but it's now turned off in the Netlify project
+   configuration, so the FAB no longer needs to dodge that corner. */
 .echo-fab {
   position: fixed; right: 24px; bottom: 24px; z-index: 50; overflow: hidden; width: 56px; height: 56px; border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), #22d3ee); color: #fff; border: none; cursor: pointer;
@@ -295,7 +301,7 @@ button { font: inherit; }
 
 @media (max-width: 1023px) {
   .sidebar { display: none; }
-  .page-content { padding: 0 16px 120px; }
+  .page-content { padding: 20px 16px 120px; }
   .topbar { padding: 14px 16px; }
   .bottom-nav { display: flex; }
   .grid-2 { grid-template-columns: 1fr; }
