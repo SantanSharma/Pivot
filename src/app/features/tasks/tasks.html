@@ -1,0 +1,111 @@
+<header class="topbar">
+  <div>
+    <h1>Tasks</h1>
+    <div class="sub">Follow-ups, prep and personal work</div>
+  </div>
+  <button class="btn btn-primary" type="button" (click)="openDrawer()">
+    <app-icon name="plus" /> Task
+  </button>
+</header>
+
+<main class="page-content">
+  <div class="tabs">
+    <button type="button" [class.active]="activeTab() === 'today'" (click)="selectTab('today')">Today</button>
+    <button type="button" [class.active]="activeTab() === 'upcoming'" (click)="selectTab('upcoming')">Upcoming</button>
+    <button type="button" [class.active]="activeTab() === 'overdue'" (click)="selectTab('overdue')">Overdue</button>
+    <button type="button" [class.active]="activeTab() === 'all'" (click)="selectTab('all')">All</button>
+    <button type="button" [class.active]="activeTab() === 'completed'" (click)="selectTab('completed')">Completed</button>
+  </div>
+
+  @if (visibleTasks.length > 0) {
+    @for (t of visibleTasks; track t.id) {
+      <div class="list-card" [class.done]="!!t.completedAt">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+          <input
+            type="checkbox"
+            [checked]="!!t.completedAt"
+            (change)="toggleComplete(t, $any($event.target).checked)"
+          />
+          <div>
+            <div class="item-title" style="font-weight:600;">{{ t.title }}</div>
+            <div class="muted" style="font-size:12px;">
+              @if (t.completedAt) {
+                Completed {{ t.completedAt | date: 'mediumDate' }}
+              } @else if (t.dueOn) {
+                Due {{ t.dueOn | date: 'mediumDate' }}
+              } @else {
+                No due date
+              }
+              @if (t.linkedApplicationLabel) { · {{ t.linkedApplicationLabel }} }
+            </div>
+            @if (t.description) {
+              <div class="muted" style="font-size:12px;margin-top:2px;">{{ t.description }}</div>
+            }
+          </div>
+        </label>
+        <span class="status status-pending">{{ t.category }}</span>
+      </div>
+    }
+  } @else {
+    <div class="empty-state">
+      @switch (activeTab()) {
+        @case ('overdue') { <p>🎉 Nothing overdue — nice work.</p> }
+        @case ('completed') { <p>Nothing completed yet.</p> }
+        @default { <p>Nothing here yet — use <strong>+ Task</strong> to add one.</p> }
+      }
+    </div>
+  }
+</main>
+
+@if (isDrawerOpen()) {
+  <div class="overlay open" (click)="closeDrawer()"></div>
+  <div class="drawer open" role="dialog" aria-label="New task">
+    <div class="drawer-header">
+      <h2>Add task</h2>
+      <button class="icon-btn" type="button" (click)="closeDrawer()" aria-label="Close"><app-icon name="x" /></button>
+    </div>
+    <div class="field">
+      <label class="required" for="task-title">Title</label>
+      <input id="task-title" type="text" placeholder="e.g. Follow up with Acme Corp" [(ngModel)]="title" name="title" />
+    </div>
+    <div class="field">
+      <label for="task-desc">Description</label>
+      <textarea id="task-desc" rows="3" placeholder="Any detail worth remembering about this task" [(ngModel)]="description" name="description"></textarea>
+    </div>
+
+    <button class="btn btn-ghost btn-sm" type="button" style="align-self:flex-start;margin-bottom:12px;" (click)="toggleMoreDetails()">
+      {{ moreDetailsOpen() ? 'Hide details ▴' : 'More details ▾' }}
+    </button>
+
+    <div class="more-fields" [class.open-fields]="moreDetailsOpen()">
+      <div class="field">
+        <label for="task-category">Category</label>
+        <select id="task-category" [(ngModel)]="category" name="category">
+          <option>Follow-up</option>
+          <option>Interview Prep</option>
+          <option>Resume</option>
+          <option>Learning</option>
+          <option>Strategy</option>
+          <option>General</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="task-priority">Priority</label>
+        <select id="task-priority" [(ngModel)]="priority" name="priority">
+          <option>Normal</option>
+          <option>High</option>
+          <option>Low</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="task-due">Due date</label>
+        <input id="task-due" type="date" [(ngModel)]="dueOn" name="dueOn" />
+      </div>
+    </div>
+
+    <button class="btn btn-primary" type="button" style="margin-top:auto;" [disabled]="!title.trim()" (click)="save()">
+      Save task
+    </button>
+  </div>
+}
+

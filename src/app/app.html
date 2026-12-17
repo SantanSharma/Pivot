@@ -1,0 +1,14 @@
+@if (isAuthenticated()) {
+  <app-shell />
+} @else {
+  <div class="boot-screen">
+    <div class="aurora"><span></span><span></span><span></span></div>
+    <div class="boot-card">
+      <div class="orb">
+        <span class="ring"></span>
+      </div>
+      <h1>Pivot</h1>
+      <p>Signing you in through Sanrachna SSO…</p>
+    </div>
+  </div>
+}

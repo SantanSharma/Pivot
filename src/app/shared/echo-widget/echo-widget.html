@@ -1,0 +1,56 @@
+<button
+  class="echo-fab"
+  type="button"
+  (click)="toggle()"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="isOpen()"
+  aria-label="Open Echo, AI coach"
+>
+  <app-icon name="waves" [size]="24" />
+  <span class="dot"></span>
+</button>
+
+<div class="overlay" [class.open]="isOpen()" (click)="close()"></div>
+
+<div class="echo-panel" [class.open]="isOpen()" role="dialog" aria-label="Echo chat panel">
+  <div class="echo-header">
+    <div class="title">
+      <span class="orb"><app-icon name="waves" [size]="15" /></span>
+      Echo
+    </div>
+    <button class="icon-btn" type="button" (click)="close()" aria-label="Close Echo">
+      <app-icon name="x" />
+    </button>
+  </div>
+
+  <div class="echo-body">
+    @if (messages().length === 0) {
+      <div class="echo-empty">
+        <div class="big-orb"><app-icon name="waves" [size]="28" /></div>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:6px;">Echo isn't connected yet</strong>
+        <p>
+          Once an AI provider is approved and connected (Phase 6), Echo can answer using
+          your real Pivot data. For now, export your selected context and paste it into
+          your own AI chat.
+        </p>
+        <button class="btn btn-ghost btn-sm" type="button" (click)="chooseContextAndExport()">
+          Choose context &amp; export
+        </button>
+      </div>
+    } @else {
+      @for (message of messages(); track $index) {
+        <div class="echo-msg" [class.echo-msg-user]="message.role === 'user'" [class.echo-msg-assistant]="message.role === 'assistant'">
+          {{ message.text }}
+        </div>
+      }
+      <button class="btn btn-ghost btn-sm" type="button" (click)="chooseContextAndExport()">
+        Choose context &amp; export
+      </button>
+    }
+  </div>
+
+  <div class="echo-footer">
+    <input type="text" placeholder="Ask something… (connects in a later phase)" disabled />
+  </div>
+</div>
+

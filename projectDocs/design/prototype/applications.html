@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Applications · Pivot</title>
+<link rel="stylesheet" href="shared.css" />
+</head>
+<body data-page="applications">
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="dot"></span> PIVOT</div>
+      <a class="nav-link" data-nav="dashboard" href="dashboard.html"><span class="ic" data-icon="house"></span> Dashboard</a>
+      <a class="nav-link" data-nav="applications" href="applications.html"><span class="ic" data-icon="file-text"></span> Applications</a>
+      <a class="nav-link" data-nav="reflection" href="reflection.html"><span class="ic" data-icon="notebook-pen"></span> Reflection</a>
+      <a class="nav-link" data-nav="tasks" href="tasks.html"><span class="ic" data-icon="square-check-big"></span> Tasks</a>
+      <a class="nav-link" data-nav="profile" href="profile.html"><span class="ic" data-icon="circle-user-round"></span> Profile</a>
+      <div class="sidebar-footer">Signed in via Sanrachna SSO<br /><strong>Jordan Patel</strong></div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div><h1>Applications</h1><div class="sub">58 results</div></div>
+        <button class="btn btn-primary" data-open="quickAddDrawer"><span data-icon="plus"></span> Application</button>
+      </header>
+
+      <main class="page-content">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+          <input type="text" placeholder="Search company or role…" style="flex:1;min-width:180px;padding:10px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-surface-muted);" />
+          <span class="chip"><span data-icon="sliders-horizontal"></span> Status ▾</span>
+          <span class="chip"><span data-icon="calendar"></span> Date ▾</span>
+          <span class="chip">Source ▾</span>
+          <span class="chip" style="color:var(--danger);"><span data-icon="x"></span> Clear</span>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden;" id="appsTableWrap">
+          <table class="app-table">
+            <thead><tr><th>#</th><th>Company / Role</th><th>Applied</th><th>Status</th><th>Next action</th></tr></thead>
+            <tbody>
+              <tr data-open="detailDrawer"><td>058</td><td>Acme Corp · Frontend Developer</td><td>Today</td><td><span class="status status-applied">Applied</span></td><td class="muted">Set follow-up</td></tr>
+              <tr data-open="detailDrawer"><td>057</td><td>Globex Corp · Software Engineer</td><td>Yesterday</td><td><span class="status status-interview">Interview</span></td><td class="muted">Prepare</td></tr>
+              <tr data-open="detailDrawer"><td>056</td><td>Initech · Tech Lead</td><td>12 Dec</td><td><span class="status status-rejected">Rejected</span></td><td class="muted">Reflect</td></tr>
+              <tr data-open="detailDrawer"><td>055</td><td>Umbrella Inc · UX Designer</td><td>10 Dec</td><td><span class="status status-pending">Decision Pending</span></td><td class="muted">Wait</td></tr>
+              <tr data-open="detailDrawer"><td>054</td><td>Hooli · Backend Engineer</td><td>8 Dec</td><td><span class="status status-offer">Offer Received</span></td><td class="muted">Respond</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="text-align:center;margin-top:16px;"><button class="btn btn-ghost">Load more</button></div>
+
+        <!-- Mobile card view (hidden on desktop via CSS below) -->
+        <div class="mobile-cards" style="display:none;margin-top:14px;">
+          <div class="list-card" data-open="detailDrawer"><div><div class="item-title" style="font-weight:600;">Acme Corp · Frontend Developer</div><div class="muted" style="font-size:12px;">Applied today</div></div><span class="status status-applied">Applied</span></div>
+          <div class="list-card" data-open="detailDrawer"><div><div class="item-title" style="font-weight:600;">Globex Corp · Software Engineer</div><div class="muted" style="font-size:12px;">Interview · yesterday</div></div><span class="status status-interview">Interview</span></div>
+          <div class="list-card" data-open="detailDrawer"><div><div class="item-title" style="font-weight:600;">Initech · Tech Lead</div><div class="muted" style="font-size:12px;">Rejected · 12 Dec</div></div><span class="status status-rejected">Rejected</span></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <style>
+    @media (max-width: 767px) {
+      #appsTableWrap { display: none; }
+      .mobile-cards { display: block !important; }
+    }
+  </style>
+
+  <nav class="bottom-nav">
+    <a data-nav="dashboard" href="dashboard.html"><span class="ic" data-icon="house"></span>Dashboard</a>
+    <a data-nav="applications" href="applications.html"><span class="ic" data-icon="file-text"></span>Apps</a>
+    <a data-nav="reflection" href="reflection.html"><span class="ic" data-icon="notebook-pen"></span>Reflect</a>
+    <a data-nav="tasks" href="tasks.html"><span class="ic" data-icon="square-check-big"></span>Tasks</a>
+    <a data-nav="profile" href="profile.html"><span class="ic" data-icon="circle-user-round"></span>Profile</a>
+  </nav>
+
+  <div id="shared-overlay" class="overlay"></div>
+
+  <div id="quickAddDrawer" class="drawer" role="dialog" aria-label="Quick add application">
+    <div class="drawer-header"><h2>Add application</h2><button class="icon-btn" data-close><span data-icon="x"></span></button></div>
+    <div class="field"><label class="required">Company name</label><input type="text" placeholder="e.g. Acme Corp" /></div>
+    <div class="field"><label>Role</label><input type="text" placeholder="e.g. Frontend Developer" /></div>
+    <button class="btn btn-ghost btn-sm" data-expand="moreFields" style="align-self:flex-start;margin-bottom:12px;">More details ▾</button>
+    <div id="moreFields" class="more-fields">
+      <div class="field"><label>Source</label><select><option>LinkedIn</option><option>Company website</option><option>Referral</option></select></div>
+      <div class="field"><label>Job URL</label><input type="url" placeholder="https://…" /></div>
+      <div class="field"><label>Notes</label><textarea rows="3"></textarea></div>
+    </div>
+    <div style="margin-top:auto;display:flex;gap:10px;padding-top:12px;">
+      <button class="btn btn-primary" style="flex:1;">Save & Close</button>
+      <button class="btn btn-ghost">Save & Add Another</button>
+    </div>
+  </div>
+
+  <div id="detailDrawer" class="drawer" role="dialog" aria-label="Application detail">
+    <div class="drawer-header"><h2>#058 · Acme Corp</h2><button class="icon-btn" data-close><span data-icon="x"></span></button></div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+      <span class="status status-applied">Applied</span>
+      <button class="btn btn-ghost btn-sm"><span data-icon="pencil"></span> Edit</button>
+      <button class="btn btn-ghost btn-sm"><span data-icon="archive"></span> Archive</button>
+      <button class="btn btn-primary btn-sm">Change status ▾</button>
+    </div>
+    <div class="muted" style="font-size:13px;margin-bottom:16px;">Frontend Developer · Applied today via LinkedIn<br/>Job URL: <a href="#" style="color:var(--accent);">acme.com/careers/42</a></div>
+    <h3 class="section-title">Status timeline</h3>
+    <ul class="timeline">
+      <li><div class="t-date">Today, 9:12 AM</div>Applied</li>
+    </ul>
+    <h3 class="section-title">Actions</h3>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-ghost" style="justify-content:flex-start;"><span data-icon="plus"></span> Add follow-up</button>
+      <button class="btn btn-ghost" style="justify-content:flex-start;"><span data-icon="plus"></span> Add reflection</button>
+      <button class="btn btn-ghost" style="justify-content:flex-start;" data-echo-prompt="Help me prepare for my application at Acme Corp"><span data-icon="waves"></span> Ask Echo about this application</button>
+    </div>
+  </div>
+
+  <button class="echo-fab" data-open="echoPanel" aria-label="Open Echo, AI coach"><span data-icon="waves"></span><span class="dot"></span></button>
+  <div id="echoPanel" class="echo-panel" role="dialog" aria-label="Echo chat panel">
+    <div class="echo-header"><div class="title"><span class="orb" data-icon="waves"></span> Echo</div><button class="icon-btn" data-close><span data-icon="x"></span></button></div>
+    <div class="echo-body">
+      <div class="echo-empty">
+        <div class="big-orb" data-icon="waves"></div>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:6px;">Echo isn't connected yet</strong>
+        <p>Once an AI provider is approved and connected (Phase 6), Echo can answer using your real Pivot data. For now, export your selected context and paste it into your own AI chat.</p>
+        <button class="btn btn-ghost btn-sm">Choose context & export</button>
+      </div>
+    </div>
+    <div class="echo-footer"><input type="text" placeholder="Ask something… (connects in a later phase)" disabled /></div>
+  </div>
+
+  <script src="shared.js"></script>
+</body>
+</html>

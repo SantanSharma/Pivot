@@ -1,0 +1,38 @@
+<div class="aurora"><span></span><span></span><span></span></div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span> PIVOT</div>
+    <a class="nav-link" routerLink="/dashboard" routerLinkActive="active-link">
+      <app-icon name="house" /> Dashboard
+    </a>
+    <a class="nav-link" routerLink="/applications" routerLinkActive="active-link">
+      <app-icon name="file-text" /> Applications
+    </a>
+    <a class="nav-link" routerLink="/reflection" routerLinkActive="active-link">
+      <app-icon name="notebook-pen" /> Reflection
+    </a>
+    <a class="nav-link" routerLink="/tasks" routerLinkActive="active-link">
+      <app-icon name="square-check-big" /> Tasks
+    </a>
+    <a class="nav-link" routerLink="/profile" routerLinkActive="active-link">
+      <app-icon name="circle-user-round" /> Profile
+    </a>
+    <div class="sidebar-footer">Signed in via Sanrachna SSO</div>
+  </aside>
+
+  <div class="main-col">
+    <router-outlet />
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <a routerLink="/dashboard" routerLinkActive="active-link"><app-icon name="house" />Dashboard</a>
+  <a routerLink="/applications" routerLinkActive="active-link"><app-icon name="file-text" />Apps</a>
+  <a routerLink="/reflection" routerLinkActive="active-link"><app-icon name="notebook-pen" />Reflect</a>
+  <a routerLink="/tasks" routerLinkActive="active-link"><app-icon name="square-check-big" />Tasks</a>
+  <a routerLink="/profile" routerLinkActive="active-link"><app-icon name="circle-user-round" />Profile</a>
+</nav>
+
+<app-echo-widget />
+

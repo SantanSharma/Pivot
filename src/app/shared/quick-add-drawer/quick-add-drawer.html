@@ -1,0 +1,51 @@
+<div class="overlay" [class.open]="isOpen()" (click)="close()"></div>
+
+<div class="drawer" [class.open]="isOpen()" role="dialog" aria-label="Quick add application">
+  <div class="drawer-header">
+    <h2>Add application</h2>
+    <button class="icon-btn" type="button" (click)="close()" aria-label="Close"><app-icon name="x" /></button>
+  </div>
+
+  <div class="field">
+    <label class="required" for="qa-company">Company name</label>
+    <input id="qa-company" type="text" placeholder="e.g. Acme Corp" [(ngModel)]="company" name="company" />
+  </div>
+  <div class="field">
+    <label for="qa-role">Role</label>
+    <input id="qa-role" type="text" placeholder="e.g. Frontend Developer" [(ngModel)]="role" name="role" />
+  </div>
+
+  <button class="btn btn-ghost btn-sm" type="button" style="align-self:flex-start;margin-bottom:12px;" (click)="toggleMoreDetails()">
+    {{ moreDetailsOpen() ? 'Hide details ▴' : 'More details ▾' }}
+  </button>
+
+  <div class="more-fields" [class.open-fields]="moreDetailsOpen()">
+    <div class="field">
+      <label for="qa-source">Source</label>
+      <select id="qa-source" [(ngModel)]="source" name="source">
+        <option>LinkedIn</option>
+        <option>Company website</option>
+        <option>Referral</option>
+        <option>Recruiter</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="qa-url">Job URL</label>
+      <input id="qa-url" type="url" placeholder="https://…" [(ngModel)]="jobUrl" name="jobUrl" />
+    </div>
+    <div class="field">
+      <label for="qa-notes">Notes</label>
+      <textarea id="qa-notes" rows="3" placeholder="Anything worth remembering" [(ngModel)]="notes" name="notes"></textarea>
+    </div>
+  </div>
+
+  <div style="margin-top:auto;display:flex;gap:10px;padding-top:12px;">
+    <button class="btn btn-primary" type="button" style="flex:1;" [disabled]="!company.trim()" (click)="save(true)">
+      Save &amp; Close
+    </button>
+    <button class="btn btn-ghost" type="button" [disabled]="!company.trim()" (click)="save(false)">
+      Save &amp; Add Another
+    </button>
+  </div>
+</div>
+

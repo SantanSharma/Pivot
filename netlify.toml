@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist/pivot/browser"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Angular SPA client-side routing fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

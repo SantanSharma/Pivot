@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Profile · Pivot</title>
+<link rel="stylesheet" href="shared.css" />
+</head>
+<body data-page="profile">
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="dot"></span> PIVOT</div>
+      <a class="nav-link" data-nav="dashboard" href="dashboard.html"><span class="ic" data-icon="house"></span> Dashboard</a>
+      <a class="nav-link" data-nav="applications" href="applications.html"><span class="ic" data-icon="file-text"></span> Applications</a>
+      <a class="nav-link" data-nav="reflection" href="reflection.html"><span class="ic" data-icon="notebook-pen"></span> Reflection</a>
+      <a class="nav-link" data-nav="tasks" href="tasks.html"><span class="ic" data-icon="square-check-big"></span> Tasks</a>
+      <a class="nav-link" data-nav="profile" href="profile.html"><span class="ic" data-icon="circle-user-round"></span> Profile</a>
+      <div class="sidebar-footer">Signed in via Sanrachna SSO<br /><strong>Jordan Patel</strong></div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div><h1>My Profile</h1><div class="sub">Career facts Echo can use, once connected</div></div>
+        <button class="btn btn-ghost"><span data-icon="log-out"></span> Log out</button>
+      </header>
+
+      <main class="page-content" style="max-width:720px;">
+        <div class="card" style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#22d3ee);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">JP</div>
+          <div><strong>Jordan Patel</strong><div class="muted" style="font-size:12.5px;">jordan.patel@example.com · via Sanrachna SSO</div></div>
+        </div>
+
+        <h2 class="section-title">Personal basics</h2>
+        <div class="card">
+          <div class="grid-2">
+            <div class="field"><label>Preferred name</label><input type="text" value="Jordan" /></div>
+            <div class="field"><label>Timezone</label><select><option>Asia/Kolkata</option><option>America/New_York</option></select></div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Career summary & skills</h2>
+        <div class="card">
+          <div class="field"><label>Current role</label><input type="text" value="Senior Frontend Developer, 5 yrs experience" /></div>
+          <div class="field"><label>Skills</label><div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="chip">Angular</span><span class="chip">TypeScript</span><span class="chip">System Design</span><span class="chip">+ Add</span></div></div>
+        </div>
+
+        <h2 class="section-title">Career goals</h2>
+        <div class="card">
+          <div class="grid-2">
+            <div class="field"><label>Target roles</label><input type="text" value="Staff Engineer, Engineering Manager" /></div>
+            <div class="field"><label>Daily applications target</label><input type="number" value="5" /></div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Preferences for Echo</h2>
+        <div class="card">
+          <div class="field"><label>Coaching style</label><select><option>Direct and concise</option><option>Encouraging</option><option>Socratic</option></select></div>
+        </div>
+
+        <h2 class="section-title">AI Memory</h2>
+        <div class="card" style="opacity:.65;">
+          <p class="muted" style="font-size:13px;margin:0;">Coming with Echo — once a provider is connected (Phase 6), facts Echo learns about you will appear here for review, editing and deletion.</p>
+        </div>
+
+        <h2 class="section-title">Appearance</h2>
+        <div class="card" style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <strong style="font-size:13.5px;">Dark mode</strong>
+            <div class="muted" style="font-size:12px;">Defaults to your system preference</div>
+          </div>
+          <label class="switch"><input type="checkbox" data-theme-toggle /><span class="track"></span><span class="thumb"></span></label>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a data-nav="dashboard" href="dashboard.html"><span class="ic" data-icon="house"></span>Dashboard</a>
+    <a data-nav="applications" href="applications.html"><span class="ic" data-icon="file-text"></span>Apps</a>
+    <a data-nav="reflection" href="reflection.html"><span class="ic" data-icon="notebook-pen"></span>Reflect</a>
+    <a data-nav="tasks" href="tasks.html"><span class="ic" data-icon="square-check-big"></span>Tasks</a>
+    <a data-nav="profile" href="profile.html"><span class="ic" data-icon="circle-user-round"></span>Profile</a>
+  </nav>
+
+  <div id="shared-overlay" class="overlay"></div>
+
+  <button class="echo-fab" data-open="echoPanel" aria-label="Open Echo, AI coach"><span data-icon="waves"></span><span class="dot"></span></button>
+  <div id="echoPanel" class="echo-panel" role="dialog" aria-label="Echo chat panel">
+    <div class="echo-header"><div class="title"><span class="orb" data-icon="waves"></span> Echo</div><button class="icon-btn" data-close><span data-icon="x"></span></button></div>
+    <div class="echo-body">
+      <div class="echo-empty">
+        <div class="big-orb" data-icon="waves"></div>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:6px;">Echo isn't connected yet</strong>
+        <p>Once an AI provider is approved and connected (Phase 6), Echo can use your profile (with your opt-in) to personalise advice. For now, export your selected context and paste it into your own AI chat.</p>
+        <button class="btn btn-ghost btn-sm">Choose context & export</button>
+      </div>
+    </div>
+    <div class="echo-footer"><input type="text" placeholder="Ask something… (connects in a later phase)" disabled /></div>
+  </div>
+
+  <script src="shared.js"></script>
+</body>
+</html>

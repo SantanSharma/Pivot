@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tasks · Pivot</title>
+<link rel="stylesheet" href="shared.css" />
+</head>
+<body data-page="tasks">
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="dot"></span> PIVOT</div>
+      <a class="nav-link" data-nav="dashboard" href="dashboard.html"><span class="ic" data-icon="house"></span> Dashboard</a>
+      <a class="nav-link" data-nav="applications" href="applications.html"><span class="ic" data-icon="file-text"></span> Applications</a>
+      <a class="nav-link" data-nav="reflection" href="reflection.html"><span class="ic" data-icon="notebook-pen"></span> Reflection</a>
+      <a class="nav-link" data-nav="tasks" href="tasks.html"><span class="ic" data-icon="square-check-big"></span> Tasks</a>
+      <a class="nav-link" data-nav="profile" href="profile.html"><span class="ic" data-icon="circle-user-round"></span> Profile</a>
+      <div class="sidebar-footer">Signed in via Sanrachna SSO<br /><strong>Jordan Patel</strong></div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div><h1>Tasks</h1><div class="sub">Follow-ups, prep and personal work</div></div>
+        <button class="btn btn-primary" data-open="taskDrawer"><span data-icon="plus"></span> Task</button>
+      </header>
+
+      <main class="page-content">
+        <div class="tabs" data-tabs="#taskTabs">
+          <button class="active" data-tab="todayPanel">Today</button>
+          <button data-tab="upcomingPanel">Upcoming</button>
+          <button data-tab="overduePanel">Overdue</button>
+          <button data-tab="allPanel">All</button>
+          <button data-tab="completedPanel">Completed</button>
+        </div>
+
+        <div id="taskTabs">
+          <div id="todayPanel" class="tab-panel active">
+            <div class="list-card"><label style="display:flex;align-items:center;gap:10px;"><input type="checkbox" data-task-check /><div><div class="item-title" style="font-weight:600;">Follow up with Acme Corp</div><div class="muted" style="font-size:12px;">Due today · #058 Acme Corp</div></div></label><span class="status status-pending">Follow-up</span></div>
+            <div class="list-card"><label style="display:flex;align-items:center;gap:10px;"><input type="checkbox" data-task-check /><div><div class="item-title" style="font-weight:600;">Review resume for Globex interview</div><div class="muted" style="font-size:12px;">Due today · #057 Globex Corp</div></div></label><span class="status status-interview">Prep</span></div>
+          </div>
+          <div id="upcomingPanel" class="tab-panel">
+            <div class="list-card"><label style="display:flex;align-items:center;gap:10px;"><input type="checkbox" data-task-check /><div><div class="item-title" style="font-weight:600;">Draft STAR story — conflict resolution</div><div class="muted" style="font-size:12px;">Due in 2 days</div></div></label><span class="status status-pending">Learning</span></div>
+          </div>
+          <div id="overduePanel" class="tab-panel">
+            <div class="empty-state"><div class="big-ic" data-icon="sparkles"></div>Nothing overdue — nice work.</div>
+          </div>
+          <div id="allPanel" class="tab-panel">
+            <div class="list-card"><label style="display:flex;align-items:center;gap:10px;"><input type="checkbox" data-task-check checked /><div><div class="item-title" style="font-weight:600;">Prep system design notes</div><div class="muted" style="font-size:12px;">Completed yesterday</div></div></label><span class="status status-offer">Done</span></div>
+            <div class="list-card"><label style="display:flex;align-items:center;gap:10px;"><input type="checkbox" data-task-check /><div><div class="item-title" style="font-weight:600;">Follow up with Acme Corp</div><div class="muted" style="font-size:12px;">Due today</div></div></label><span class="status status-pending">Follow-up</span></div>
+          </div>
+          <div id="completedPanel" class="tab-panel">
+            <div class="list-card done"><label style="display:flex;align-items:center;gap:10px;"><input type="checkbox" data-task-check checked /><div><div class="item-title" style="font-weight:600;">Prep system design notes</div><div class="muted" style="font-size:12px;">Completed yesterday</div></div></label><span class="status status-offer">Done</span></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a data-nav="dashboard" href="dashboard.html"><span class="ic" data-icon="house"></span>Dashboard</a>
+    <a data-nav="applications" href="applications.html"><span class="ic" data-icon="file-text"></span>Apps</a>
+    <a data-nav="reflection" href="reflection.html"><span class="ic" data-icon="notebook-pen"></span>Reflect</a>
+    <a data-nav="tasks" href="tasks.html"><span class="ic" data-icon="square-check-big"></span>Tasks</a>
+    <a data-nav="profile" href="profile.html"><span class="ic" data-icon="circle-user-round"></span>Profile</a>
+  </nav>
+
+  <div id="shared-overlay" class="overlay"></div>
+
+  <div id="taskDrawer" class="drawer" role="dialog" aria-label="New task">
+    <div class="drawer-header"><h2>Add task</h2><button class="icon-btn" data-close><span data-icon="x"></span></button></div>
+    <div class="field"><label class="required">Title</label><input type="text" placeholder="e.g. Follow up with Acme Corp" /></div>
+    <div class="field"><label>Description</label><textarea rows="3" placeholder="Any detail worth remembering about this task"></textarea></div>
+    <button class="btn btn-ghost btn-sm" data-expand="taskMore" style="align-self:flex-start;margin-bottom:12px;">More details ▾</button>
+    <div id="taskMore" class="more-fields">
+      <div class="field"><label>Category</label><select><option>Follow-up</option><option>Interview Prep</option><option>Resume</option><option>Learning</option><option>Strategy</option><option>General</option></select></div>
+      <div class="field"><label>Priority</label><select><option>Normal</option><option>High</option><option>Low</option></select></div>
+      <div class="field"><label>Due date</label><input type="date" /></div>
+      <div class="field"><label>Linked application</label><select><option>None</option><option>#058 Acme Corp</option><option>#057 Globex Corp</option></select></div>
+    </div>
+    <button class="btn btn-primary" style="margin-top:auto;">Save task</button>
+  </div>
+
+  <button class="echo-fab" data-open="echoPanel" aria-label="Open Echo, AI coach"><span data-icon="waves"></span><span class="dot"></span></button>
+  <div id="echoPanel" class="echo-panel" role="dialog" aria-label="Echo chat panel">
+    <div class="echo-header"><div class="title"><span class="orb" data-icon="waves"></span> Echo</div><button class="icon-btn" data-close><span data-icon="x"></span></button></div>
+    <div class="echo-body">
+      <div class="echo-empty">
+        <div class="big-orb" data-icon="waves"></div>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:6px;">Echo isn't connected yet</strong>
+        <p>Once an AI provider is approved and connected (Phase 6), Echo can help plan your week. For now, export your selected context and paste it into your own AI chat.</p>
+        <button class="btn btn-ghost btn-sm">Choose context & export</button>
+      </div>
+    </div>
+    <div class="echo-footer"><input type="text" placeholder="Ask something… (connects in a later phase)" disabled /></div>
+  </div>
+
+  <script src="shared.js"></script>
+</body>
+</html>

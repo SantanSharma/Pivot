@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard · Pivot</title>
+<link rel="stylesheet" href="shared.css" />
+</head>
+<body data-page="dashboard">
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="dot"></span> PIVOT</div>
+      <a class="nav-link" data-nav="dashboard" href="dashboard.html"><span class="ic" data-icon="house"></span> Dashboard</a>
+      <a class="nav-link" data-nav="applications" href="applications.html"><span class="ic" data-icon="file-text"></span> Applications</a>
+      <a class="nav-link" data-nav="reflection" href="reflection.html"><span class="ic" data-icon="notebook-pen"></span> Reflection</a>
+      <a class="nav-link" data-nav="tasks" href="tasks.html"><span class="ic" data-icon="square-check-big"></span> Tasks</a>
+      <a class="nav-link" data-nav="profile" href="profile.html"><span class="ic" data-icon="circle-user-round"></span> Profile</a>
+      <div class="sidebar-footer">Signed in via Sanrachna SSO<br /><strong>Jordan Patel</strong></div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div>
+          <h1>Today, Wed 16 Dec</h1>
+          <div class="sub">Asia/Kolkata · Daily target 5</div>
+        </div>
+        <button class="btn btn-primary" data-open="quickAddDrawer"><span data-icon="plus"></span> Application</button>
+      </header>
+
+      <main class="page-content">
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card hoverable">
+            <h3>Applications today</h3>
+            <div class="big">3 / 5</div>
+            <div class="progress-track"><div class="progress-fill" style="width:60%"></div></div>
+            <div class="muted" style="margin-top:8px;font-size:12.5px;">2 remaining — <a href="applications.html" style="color:var(--accent);font-weight:600;">add another</a></div>
+          </div>
+          <div class="card hoverable">
+            <h3>Next interview</h3>
+            <div class="big" style="font-size:20px;">Globex Corp</div>
+            <div class="muted" style="font-size:12.5px;margin-bottom:10px;">Tomorrow, 3:00 PM · Video</div>
+            <button class="btn btn-ghost btn-sm" data-echo-prompt="Help me prepare for interview at Globex Corp">Prepare</button>
+          </div>
+        </div>
+
+        <div class="grid-auto" style="margin-bottom:16px;">
+          <div class="card hoverable" style="text-align:center;"><div class="muted" style="font-size:12px;">Total applied</div><div class="big" data-count-to="58">0</div></div>
+          <div class="card hoverable" style="text-align:center;"><div class="muted" style="font-size:12px;">Companies</div><div class="big" data-count-to="41">0</div></div>
+          <div class="card hoverable" style="text-align:center;"><div class="muted" style="font-size:12px;">Active</div><div class="big" data-count-to="9">0</div></div>
+          <div class="card hoverable" style="text-align:center;"><div class="muted" style="font-size:12px;">Responses</div><div class="big" data-count-to="6">0</div></div>
+          <div class="card hoverable" style="text-align:center;"><div class="muted" style="font-size:12px;">Offers</div><div class="big" data-count-to="1">0</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3><span data-icon="trending-up" style="display:inline-flex;"></span> Application trend</h3>
+            <div class="tabs" style="margin:10px 0;"><button class="active">7 days</button><button>30 days</button></div>
+            <svg viewBox="0 0 300 80" width="100%" height="80" preserveAspectRatio="none">
+              <polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                points="0,60 40,50 80,55 120,30 160,35 200,15 240,25 300,10" />
+            </svg>
+            <div class="muted" style="font-size:11.5px;">Mon–Sun · applications submitted per day</div>
+          </div>
+          <div class="card">
+            <h3><span data-icon="clock" style="display:inline-flex;"></span> Action queue</h3>
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+              <div class="list-card" style="margin-bottom:0;">
+                <div><div class="item-title" style="font-weight:600;font-size:13.5px;">Follow up — Acme Corp</div><div class="muted" style="font-size:12px;">Due today</div></div>
+                <span class="status status-pending">Follow-up</span>
+              </div>
+              <div class="list-card" style="margin-bottom:0;">
+                <div><div class="item-title" style="font-weight:600;font-size:13.5px;">Review resume for Globex</div><div class="muted" style="font-size:12px;">Due tomorrow</div></div>
+                <span class="status status-interview">Prep</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top:24px;">Recent applications <a href="applications.html" style="float:right;font-size:12.5px;color:var(--accent);">View all →</a></h2>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="app-table">
+            <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Applied</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>058</td><td>Acme Corp</td><td>Frontend Developer</td><td>Today</td><td><span class="status status-applied">Applied</span></td></tr>
+              <tr><td>057</td><td>Globex Corp</td><td>Software Engineer</td><td>Yesterday</td><td><span class="status status-interview">Interview</span></td></tr>
+              <tr><td>056</td><td>Initech</td><td>Tech Lead</td><td>12 Dec</td><td><span class="status status-rejected">Rejected</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a data-nav="dashboard" href="dashboard.html"><span class="ic" data-icon="house"></span>Dashboard</a>
+    <a data-nav="applications" href="applications.html"><span class="ic" data-icon="file-text"></span>Apps</a>
+    <a data-nav="reflection" href="reflection.html"><span class="ic" data-icon="notebook-pen"></span>Reflect</a>
+    <a data-nav="tasks" href="tasks.html"><span class="ic" data-icon="square-check-big"></span>Tasks</a>
+    <a data-nav="profile" href="profile.html"><span class="ic" data-icon="circle-user-round"></span>Profile</a>
+  </nav>
+
+  <div id="shared-overlay" class="overlay"></div>
+
+  <div id="quickAddDrawer" class="drawer" role="dialog" aria-label="Quick add application">
+    <div class="drawer-header"><h2>Add application</h2><button class="icon-btn" data-close><span data-icon="x"></span></button></div>
+    <div class="field"><label class="required">Company name</label><input type="text" placeholder="e.g. Acme Corp" /></div>
+    <div class="field"><label>Role</label><input type="text" placeholder="e.g. Frontend Developer" /></div>
+    <button class="btn btn-ghost btn-sm" data-expand="moreFields" style="align-self:flex-start;margin-bottom:12px;">More details ▾</button>
+    <div id="moreFields" class="more-fields">
+      <div class="field"><label>Source</label><select><option>LinkedIn</option><option>Company website</option><option>Referral</option><option>Recruiter</option></select></div>
+      <div class="field"><label>Job URL</label><input type="url" placeholder="https://…" /></div>
+      <div class="field"><label>Resume version</label><select><option>Default resume</option></select></div>
+      <div class="field"><label>Notes</label><textarea rows="3" placeholder="Anything worth remembering"></textarea></div>
+    </div>
+    <div style="margin-top:auto;display:flex;gap:10px;padding-top:12px;">
+      <button class="btn btn-primary" style="flex:1;">Save & Close</button>
+      <button class="btn btn-ghost">Save & Add Another</button>
+    </div>
+  </div>
+
+  <button class="echo-fab" data-open="echoPanel" aria-label="Open Echo, AI coach"><span data-icon="waves"></span><span class="dot"></span></button>
+  <div id="echoPanel" class="echo-panel" role="dialog" aria-label="Echo chat panel">
+    <div class="echo-header"><div class="title"><span class="orb" data-icon="waves"></span> Echo</div><button class="icon-btn" data-close><span data-icon="x"></span></button></div>
+    <div class="echo-body">
+      <div class="echo-empty">
+        <div class="big-orb" data-icon="waves"></div>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:6px;">Echo isn't connected yet</strong>
+        <p>Once an AI provider is approved and connected (Phase 6), Echo can answer using your real Pivot data. For now, export your selected context and paste it into your own AI chat.</p>
+        <button class="btn btn-ghost btn-sm">Choose context & export</button>
+      </div>
+    </div>
+    <div class="echo-footer"><input type="text" placeholder="Ask something… (connects in a later phase)" disabled /></div>
+  </div>
+
+  <script src="shared.js"></script>
+</body>
+</html>

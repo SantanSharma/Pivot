@@ -1,0 +1,99 @@
+<header class="topbar">
+  <div>
+    <h1>My Profile</h1>
+    <div class="sub">Career facts Echo can use, once connected</div>
+  </div>
+  <button class="btn btn-ghost" type="button" (click)="logout()">
+    <app-icon name="log-out" [size]="14" /> Log out
+  </button>
+</header>
+
+<main class="page-content" style="max-width:720px;">
+  <div class="card" style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+    <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#22d3ee);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">
+      {{ (user?.name || 'P')[0] }}
+    </div>
+    <div>
+      <strong>{{ user?.name || 'Signed-in user' }}</strong>
+      <div class="muted" style="font-size:12.5px;">{{ user?.email }} · via Sanrachna SSO</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Personal basics</h2>
+  <div class="card">
+    <div class="grid-2">
+      <div class="field"><label for="p-name">Preferred name</label><input id="p-name" type="text" [(ngModel)]="preferredName" name="preferredName" /></div>
+      <div class="field">
+        <label for="p-tz">Timezone</label>
+        <select id="p-tz" [(ngModel)]="timezone" name="timezone">
+          <option>Asia/Kolkata</option>
+          <option>America/New_York</option>
+          <option>Europe/London</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Career summary & skills</h2>
+  <div class="card">
+    <div class="field"><label for="p-role">Current role</label><input id="p-role" type="text" placeholder="e.g. Senior Frontend Developer, 5 yrs experience" [(ngModel)]="currentRole" name="currentRole" /></div>
+    <div class="field">
+      <label>Skills</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        @for (skill of skills; track skill) {
+          <span class="chip">{{ skill }}</span>
+        }
+        <input
+          type="text"
+          placeholder="+ Add"
+          style="width:90px;padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg-surface-muted);font-size:12.5px;"
+          [(ngModel)]="newSkill"
+          name="newSkill"
+          (keydown.enter)="addSkill()"
+          (blur)="addSkill()"
+        />
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Career goals</h2>
+  <div class="card">
+    <div class="grid-2">
+      <div class="field"><label for="p-targets">Target roles</label><input id="p-targets" type="text" [(ngModel)]="targetRoles" name="targetRoles" /></div>
+      <div class="field"><label for="p-daily">Daily applications target</label><input id="p-daily" type="number" [(ngModel)]="dailyTarget" name="dailyTarget" /></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Preferences for Echo</h2>
+  <div class="card">
+    <div class="field">
+      <label for="p-coaching">Coaching style</label>
+      <select id="p-coaching" [(ngModel)]="coachingStyle" name="coachingStyle">
+        <option>Direct and concise</option>
+        <option>Encouraging</option>
+        <option>Socratic</option>
+      </select>
+    </div>
+  </div>
+
+  <h2 class="section-title">AI Memory</h2>
+  <div class="card" style="opacity:.65;">
+    <p class="muted" style="font-size:13px;margin:0;">
+      Coming with Echo — once a provider is connected (Phase 6), facts Echo learns about you will appear here for review, editing and deletion.
+    </p>
+  </div>
+
+  <h2 class="section-title">Appearance</h2>
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;">
+    <div>
+      <strong style="font-size:13.5px;">Dark mode</strong>
+      <div class="muted" style="font-size:12px;">Defaults to your system preference</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" [checked]="isDarkMode" (change)="toggleDarkMode($any($event.target).checked)" />
+      <span class="track"></span>
+      <span class="thumb"></span>
+    </label>
+  </div>
+</main>
+

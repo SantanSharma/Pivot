@@ -1,0 +1,138 @@
+<header class="topbar">
+  <div>
+    <h1>Reflection & Strategy</h1>
+    <div class="sub">Learn from the week, adjust the approach</div>
+  </div>
+  <button class="btn btn-primary" type="button" (click)="openEntryDrawer()">
+    <app-icon name="plus" /> {{ addButtonLabel }}
+  </button>
+</header>
+
+<main class="page-content">
+  <div class="tabs">
+    <button type="button" [class.active]="activeTab() === 'journal'" (click)="selectTab('journal')">Journal</button>
+    <button type="button" [class.active]="activeTab() === 'weekly_review'" (click)="selectTab('weekly_review')">Weekly Review</button>
+    <button type="button" [class.active]="activeTab() === 'strategy'" (click)="selectTab('strategy')">Strategy & Goals</button>
+  </div>
+
+  @switch (activeTab()) {
+    @case ('journal') {
+      @if (store.journalEntries().length > 0) {
+        <div class="grid-2">
+          @for (entry of store.journalEntries(); track entry.id) {
+            <div class="card hoverable entrance">
+              <div class="muted" style="font-size:12px;">{{ entry.entryOn | date: 'mediumDate' }}</div>
+              <h3 style="margin-top:4px;">{{ entry.title }}</h3>
+              <p style="font-size:13.5px;margin:6px 0;">{{ entry.content }}</p>
+              @for (tag of entry.tags; track tag) {
+                <span class="chip">{{ tag }}</span>
+              }
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state"><p>No journal entries yet — capture what you learn after each interview or follow-up.</p></div>
+      }
+    }
+
+    @case ('weekly_review') {
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+        <button class="btn btn-ghost btn-sm" type="button" (click)="openEntryDrawer('weekly_review')">
+          <app-icon name="plus" [size]="14" /> New week
+        </button>
+      </div>
+      @if (store.weeklyReviews().length > 0) {
+        @let latest = store.weeklyReviews()[0];
+        <div class="card">
+          <h3>{{ latest.weekLabel }}</h3>
+          <div class="grid-auto" style="margin:14px 0;">
+            <div style="text-align:center;"><div class="muted" style="font-size:11.5px;">Target</div><div class="big" style="font-size:20px;">{{ latest.target }}</div></div>
+            <div style="text-align:center;"><div class="muted" style="font-size:11.5px;">Actual</div><div class="big" style="font-size:20px;" [style.color]="latest.actual >= latest.target ? 'var(--success)' : 'inherit'">{{ latest.actual }}</div></div>
+            <div style="text-align:center;"><div class="muted" style="font-size:11.5px;">Responses</div><div class="big" style="font-size:20px;">{{ latest.responses }}</div></div>
+            <div style="text-align:center;"><div class="muted" style="font-size:11.5px;">Interviews</div><div class="big" style="font-size:20px;">{{ latest.interviews }}</div></div>
+          </div>
+          <div class="field"><label>What worked</label><p class="muted" style="font-size:13.5px;">{{ latest.whatWorked || 'Not recorded' }}</p></div>
+          <div class="field"><label>Bottleneck</label><p class="muted" style="font-size:13.5px;">{{ latest.bottleneck || 'Not recorded' }}</p></div>
+          <div class="field"><label>One commitment for next week</label><p class="muted" style="font-size:13.5px;">{{ latest.commitment || 'Not recorded' }}</p></div>
+        </div>
+      } @else {
+        <div class="empty-state"><p>No weekly reviews yet — click "New week" to record your first one.</p></div>
+      }
+    }
+
+    @case ('strategy') {
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+        <button class="btn btn-ghost btn-sm" type="button" (click)="openEntryDrawer('strategy')">
+          <app-icon name="plus" [size]="14" /> Add goal / strategy
+        </button>
+      </div>
+      @if (store.strategies().length > 0) {
+        <div class="grid-2">
+          @for (s of store.strategies(); track s.id) {
+            <div class="card hoverable entrance">
+              <span
+                class="chip"
+                [style.background]="s.state === 'Active' ? 'var(--success-soft)' : 'var(--warning-soft)'"
+                [style.color]="s.state === 'Active' ? 'var(--success)' : 'var(--warning)'"
+              >{{ s.state }}</span>
+              <h3 style="margin-top:8px;"><app-icon name="target" [size]="14" /> {{ s.title }}</h3>
+              <p class="muted" style="font-size:13px;">Hypothesis: {{ s.hypothesis }}<br />Action: {{ s.action }}</p>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state"><p>No goals or strategies yet — add one to start a deliberate experiment.</p></div>
+      }
+    }
+  }
+</main>
+
+@if (isEntryDrawerOpen()) {
+  <div class="overlay open" (click)="closeEntryDrawer()"></div>
+  <div class="drawer open" role="dialog" aria-label="New reflection entry">
+    <div class="drawer-header">
+      <h2>
+        @switch (activeTab()) {
+          @case ('weekly_review') { New weekly review }
+          @case ('strategy') { New goal / strategy }
+          @default { New journal entry }
+        }
+      </h2>
+      <button class="icon-btn" type="button" (click)="closeEntryDrawer()" aria-label="Close"><app-icon name="x" /></button>
+    </div>
+
+    @switch (activeTab()) {
+      @case ('journal') {
+        <div class="field"><label class="required">Title</label><input type="text" placeholder="e.g. Interview debrief — Acme" [(ngModel)]="journalTitle" name="journalTitle" /></div>
+        <div class="field"><label>Content</label><textarea rows="5" placeholder="What happened, what you'd do differently…" [(ngModel)]="journalContent" name="journalContent"></textarea></div>
+        <div class="field"><label>Tags</label><input type="text" placeholder="#interview #resume" [(ngModel)]="journalTags" name="journalTags" /></div>
+        <button class="btn btn-primary" type="button" style="margin-top:auto;" [disabled]="!journalTitle.trim()" (click)="saveJournalEntry()">Save</button>
+      }
+      @case ('weekly_review') {
+        <div class="field"><label class="required">Week label</label><input type="text" placeholder="e.g. Week of Dec 16–22" [(ngModel)]="weeklyLabel" name="weeklyLabel" /></div>
+        <div class="field"><label>Target for the week</label><input type="number" [(ngModel)]="weeklyTarget" name="weeklyTarget" /></div>
+        <div class="field"><label>What worked</label><textarea rows="2" [(ngModel)]="weeklyWhatWorked" name="weeklyWhatWorked"></textarea></div>
+        <div class="field"><label>Bottleneck</label><textarea rows="2" [(ngModel)]="weeklyBottleneck" name="weeklyBottleneck"></textarea></div>
+        <div class="field"><label>One commitment for next week</label><input type="text" [(ngModel)]="weeklyCommitment" name="weeklyCommitment" /></div>
+        <button class="btn btn-primary" type="button" style="margin-top:auto;" (click)="saveWeeklyReview()">Save review</button>
+      }
+      @case ('strategy') {
+        <div class="field"><label class="required">Title</label><input type="text" placeholder="e.g. Prioritise referrals" [(ngModel)]="strategyTitle" name="strategyTitle" /></div>
+        <div class="field"><label>Hypothesis</label><textarea rows="2" placeholder="What you believe and why" [(ngModel)]="strategyHypothesis" name="strategyHypothesis"></textarea></div>
+        <div class="field"><label>Action</label><input type="text" placeholder="What you'll actually do" [(ngModel)]="strategyAction" name="strategyAction" /></div>
+        <div class="field"><label>Success measure</label><input type="text" placeholder="How you'll know it worked" [(ngModel)]="strategyMeasure" name="strategyMeasure" /></div>
+        <div class="field">
+          <label>State</label>
+          <select [(ngModel)]="strategyState" name="strategyState">
+            <option>Planned</option>
+            <option>Active</option>
+            <option>Completed</option>
+            <option>Paused</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="button" style="margin-top:auto;" [disabled]="!strategyTitle.trim()" (click)="saveStrategy()">Save</button>
+      }
+    }
+  </div>
+}
+

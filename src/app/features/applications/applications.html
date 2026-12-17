@@ -1,0 +1,101 @@
+<header class="topbar">
+  <div>
+    <h1>Applications</h1>
+    <div class="sub">{{ filteredApplications().length }} results</div>
+  </div>
+  <button class="btn btn-primary" type="button" (click)="quickAdd.open()">
+    <app-icon name="plus" /> Application
+  </button>
+</header>
+
+<main class="page-content">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+    <input
+      type="text"
+      placeholder="Search company or role…"
+      style="flex:1;min-width:180px;padding:10px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-surface-muted);"
+      [ngModel]="searchText()"
+      (ngModelChange)="searchText.set($event)"
+    />
+    <span class="chip"><app-icon name="sliders-horizontal" [size]="13" /> Status ▾</span>
+    <span class="chip"><app-icon name="calendar" [size]="13" /> Date ▾</span>
+  </div>
+
+  @if (filteredApplications().length > 0) {
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="app-table">
+        <thead>
+          <tr><th>#</th><th>Company / Role</th><th>Applied</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          @for (a of filteredApplications(); track a.id) {
+            <tr (click)="openDetail(a.id)">
+              <td>{{ a.serialNo }}</td>
+              <td>{{ a.company }} @if (a.role) { · {{ a.role }} }</td>
+              <td>{{ a.appliedOn | date: 'mediumDate' }}</td>
+              <td><span class="status" [class]="'status-' + a.currentCategory">{{ a.currentStatus }}</span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>No applications match your search yet.</p>
+    </div>
+  }
+</main>
+
+<app-quick-add-drawer #quickAdd />
+
+@if (selectedApplication(); as app) {
+  <div class="overlay open" (click)="closeDetail()"></div>
+  <div class="drawer open" role="dialog" [attr.aria-label]="'Application detail for ' + app.company">
+    <div class="drawer-header">
+      <h2>#{{ app.serialNo }} · {{ app.company }}</h2>
+      <button class="icon-btn" type="button" (click)="closeDetail()" aria-label="Close"><app-icon name="x" /></button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center;">
+      <span class="status" [class]="'status-' + app.currentCategory">{{ app.currentStatus }}</span>
+      <button class="btn btn-ghost btn-sm" type="button"><app-icon name="pencil" [size]="14" /> Edit</button>
+      <button class="btn btn-ghost btn-sm" type="button" (click)="archive()"><app-icon name="archive" [size]="14" /> Archive</button>
+    </div>
+    <div class="muted" style="font-size:13px;margin-bottom:12px;">
+      {{ app.role || 'Role not recorded' }} · Applied {{ app.appliedOn | date: 'mediumDate' }}
+      @if (app.source) { via {{ app.source }} }
+      @if (app.jobUrl) { <br />Job URL: <a [href]="app.jobUrl" style="color:var(--accent);">{{ app.jobUrl }}</a> }
+    </div>
+
+    <h3 class="section-title">Change status</h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;">
+      @for (option of statusOptions; track option.label) {
+        <button class="chip" type="button" (click)="changeStatus(option)">{{ option.label }}</button>
+      }
+    </div>
+
+    <h3 class="section-title">Status timeline</h3>
+    <ul class="timeline">
+      @for (event of app.history; track $index) {
+        <li>
+          <div class="t-date">{{ event.occurredAt | date: 'medium' }}</div>
+          {{ event.toStatus }}
+          @if (event.note) { — {{ event.note }} }
+        </li>
+      }
+    </ul>
+
+    <h3 class="section-title">Actions</h3>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-ghost" style="justify-content:flex-start;" type="button">
+        <app-icon name="plus" [size]="14" /> Add follow-up
+      </button>
+      <button class="btn btn-ghost" style="justify-content:flex-start;" type="button">
+        <app-icon name="plus" [size]="14" /> Add reflection
+      </button>
+      <button class="btn btn-ghost" style="justify-content:flex-start;" type="button" (click)="askEchoAboutSelected()">
+        <app-icon name="waves" [size]="14" /> Ask Echo about this application
+      </button>
+    </div>
+  </div>
+}
+
