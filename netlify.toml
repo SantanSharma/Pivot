@@ -3,7 +3,10 @@
   publish = "dist/pivot/browser"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
+
+[context.deploy-preview]
+  command = "npm exec --yes --package=node@22.24.0 -- node node_modules/@angular/cli/bin/ng.js build"
 
 # Angular SPA client-side routing fallback
 [[redirects]]
