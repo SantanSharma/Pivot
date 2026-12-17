@@ -24,7 +24,8 @@ export type IconName =
   | 'clock'
   | 'trending-up'
   | 'check'
-  | 'send';
+  | 'send'
+  | 'bot';
 
 /**
  * Renders one inline SVG icon from a small local registry of Lucide (ISC-licensed,

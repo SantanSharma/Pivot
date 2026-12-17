@@ -6,7 +6,7 @@ export interface ProfileRecord {
   user_id: string;
   preferred_name: string;
   timezone: string;
-  current_role: string;
+  current_role_title: string;
   skills: string[];
   target_roles: string;
   daily_target: number;
@@ -84,7 +84,7 @@ export class ProfileStore {
           user_id: userId,
           preferred_name: DEFAULTS.preferredName,
           timezone: DEFAULTS.timezone,
-          current_role: DEFAULTS.currentRole,
+          current_role_title: DEFAULTS.currentRole,
           skills: DEFAULTS.skills,
           target_roles: DEFAULTS.targetRoles,
           daily_target: DEFAULTS.dailyTarget,

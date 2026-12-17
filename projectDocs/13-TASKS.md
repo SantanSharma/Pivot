@@ -31,7 +31,7 @@ Stable IDs map to [08-TEST-PLAN.md](./08-TEST-PLAN.md) requirement IDs where app
 | TASK-UI-01 | Tasks views (Today/Upcoming/Overdue/All/Completed) + quick add incl. description | FOUND-01 | TASK-01 passes | ✅ Done |
 | REFLECT-UI-01 | Reflection journal + weekly review + strategy/goals, per-tab add/save | FOUND-01 | REFLECT-01 passes | ✅ Done |
 | PROFILE-UI-01 | Profile sections (basics, career, skills, goals, preferences, appearance) | FOUND-01 | — | ✅ Done — now persisted to Supabase `profiles` via `ProfileStore` with a Save button (2026-12-17); Dashboard reads the daily target from the same shared store, so Profile edits are reflected immediately |
-| ECHO-SHELL-01 | Echo FAB + panel shell, context-export affordance, prefilled-prompt API (`EchoWidgetService`) | FOUND-03 | ECHO-01, ECHO-02, ECHO-03 pass | ✅ Done — FAB moved bottom-left to avoid Netlify's "Powered by Netlify" badge (always bottom-right); panel now supports connecting Claude/OpenAI with your own API key (proxied via `netlify/functions/ai.mts`) and sending real chat messages once connected (2026-12-17) |
+| ECHO-SHELL-01 | Echo FAB + panel shell, context-export affordance, prefilled-prompt API (`EchoWidgetService`) | FOUND-03 | ECHO-01, ECHO-02, ECHO-03 pass | ✅ Done — FAB kept at its original bottom-right position (owner disabled Netlify's "Powered by Netlify" badge in the project config instead); panel now supports connecting Claude/OpenAI with your own API key (proxied via `netlify/functions/ai.mts`) and sending real chat messages once connected (2026-12-17) |
 
 ## Later phases
 

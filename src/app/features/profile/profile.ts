@@ -41,7 +41,7 @@ export class Profile {
       this.hasLoadedOnce = true;
       this.preferredName = profile.preferred_name || this.user?.name || '';
       this.timezone = profile.timezone;
-      this.currentRole = profile.current_role;
+      this.currentRole = profile.current_role_title;
       this.skills = [...profile.skills];
       this.targetRoles = profile.target_roles;
       this.dailyTarget = profile.daily_target;

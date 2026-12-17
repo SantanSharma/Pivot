@@ -6,7 +6,7 @@
   [attr.aria-expanded]="isOpen()"
   aria-label="Open Echo, AI coach"
 >
-  <app-icon name="waves" [size]="24" />
+  <app-icon name="bot" [size]="24" />
   <span class="dot"></span>
 </button>
 
@@ -15,7 +15,7 @@
 <div class="echo-panel" [class.open]="isOpen()" role="dialog" aria-label="Echo chat panel">
   <div class="echo-header">
     <div class="title">
-      <span class="orb"><app-icon name="waves" [size]="15" /></span>
+      <span class="orb"><app-icon name="bot" [size]="15" /></span>
       Echo
     </div>
     <div style="display:flex;align-items:center;gap:4px;">
@@ -87,7 +87,7 @@
     <div class="echo-body">
       @if (messages().length === 0) {
         <div class="echo-empty">
-          <div class="big-orb"><app-icon name="waves" [size]="28" /></div>
+          <div class="big-orb"><app-icon name="bot" [size]="28" /></div>
           @if (hasConnectedProvider()) {
             <strong style="color:var(--text-primary);display:block;margin-bottom:6px;">Ask Echo anything</strong>
             <p>Chatting with {{ activeProvider() === 'claude' ? 'Claude' : 'OpenAI' }}. Replies use your connected account's API, not your real Pivot data yet.</p>

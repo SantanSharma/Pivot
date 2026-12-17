@@ -17,7 +17,7 @@ create table if not exists public.profiles (
   user_id text primary key,
   preferred_name text not null default '',
   timezone text not null default 'Asia/Kolkata',
-  current_role text not null default '',
+  current_role_title text not null default '',
   skills jsonb not null default '[]'::jsonb,
   target_roles text not null default '',
   daily_target integer not null default 5,
@@ -57,14 +57,14 @@ declare
   result public.profiles;
 begin
   insert into public.profiles (
-    user_id, preferred_name, timezone, current_role, skills, target_roles, daily_target, coaching_style, updated_at
+    user_id, preferred_name, timezone, current_role_title, skills, target_roles, daily_target, coaching_style, updated_at
   ) values (
     p_user_id, p_preferred_name, p_timezone, p_current_role, p_skills, p_target_roles, p_daily_target, p_coaching_style, now()
   )
   on conflict (user_id) do update set
     preferred_name = excluded.preferred_name,
     timezone = excluded.timezone,
-    current_role = excluded.current_role,
+    current_role_title = excluded.current_role_title,
     skills = excluded.skills,
     target_roles = excluded.target_roles,
     daily_target = excluded.daily_target,

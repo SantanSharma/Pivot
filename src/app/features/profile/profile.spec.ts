@@ -11,7 +11,7 @@ function makeRecord(overrides: Partial<ProfileRecord> = {}): ProfileRecord {
     user_id: '123',
     preferred_name: 'Jane',
     timezone: 'Asia/Kolkata',
-    current_role: 'Engineer',
+    current_role_title: 'Engineer',
     skills: ['Angular'],
     target_roles: 'Staff Engineer',
     daily_target: 7,
